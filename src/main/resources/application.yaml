@@ -1,0 +1,27 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: subscribe
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  liquibase:
+    enabled: true
+    change-log: db/changelog/db.changelog-master.yaml
+
+scheduled:
+  subscribe-checker: 0 0 0 * * *
+
+kafka:
+  server: localhost:9092
+  group_id: file_path
+  topics:
+    subscribe-expired-topic: subscribe-expired-topic
+    subscribe-paid-topic: subscribe-paid-topic
